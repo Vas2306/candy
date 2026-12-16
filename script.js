@@ -24,15 +24,16 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Escape' && $('#nav').classList.contains('open')){menu(false);$('#menu').focus()}
 });
 const products=all('article');
+const registry={"box_01": {"name": "Велике асорті «Мить» (12 шт.)", "price": "280", "image": "images/box_01.png"}, "box_02": {"name": "Ніжна мить (9 шт.)", "price": "220", "image": "images/box_02.png"}, "box_03": {"name": "Комплімент (4 шт.)", "price": "110", "image": "images/box_03.png"}, "box_04": {"name": "Маленька радість (3 шт.)", "price": "85", "image": "images/box_04.png"}, "box_05": {"name": "Теплі обійми (12 шт.)", "price": "280", "image": "images/box_05.webp"}, "box_06": {"name": "Шоколадна гармонія (12 шт.)", "price": "280", "image": "images/box_06.webp"}, "box_07": {"name": "Солодке побачення (9 шт.)", "price": "220", "image": "images/box_07.webp"}, "box_08": {"name": "Затишний вечір (9 шт.)", "price": "220", "image": "images/box_08.webp"}, "box_09": {"name": "Щире дякую (4 шт.)", "price": "110", "image": "images/box_09.webp"}, "box_10": {"name": "Ягідна ніжність (4 шт.)", "price": "110", "image": "images/box_10.webp"}, "box_11": {"name": "Мить для себе (3 шт.)", "price": "85", "image": "images/box_11.webp"}, "box_12": {"name": "З любов’ю (3 шт.)", "price": "85", "image": "images/box_12.webp"}, "macro_01": {"name": "Класичний трюфель (1 шт.)", "price": "22", "image": "images/macro_01.webp"}, "macro_02": {"name": "Малинова ніжність (1 шт.)", "price": "25", "image": "images/macro_02.webp"}, "macro_03": {"name": "Шоколадна насолода (1 шт.)", "price": "24", "image": "images/macro_03.webp"}, "macro_04": {"name": "Горіхове праліне (1 шт.)", "price": "25", "image": "images/macro_04.webp"}, "extra4": {"name": "Дрип-кава", "price": "50", "image": "images/extra4.png"}, "extra1": {"name": "Листовий чай", "price": "50", "image": "images/extra1.png"}, "extra2": {"name": "Свічка з натурального воску", "price": "50", "image": "images/extra2.png"}, "extra3": {"name": "Дизайнерська листівка", "price": "50", "image": "images/extra3.png"}};
 let saved=new Set(),storageOK=true;
 try{
  const ids=JSON.parse(localStorage.getItem('mity.favorites')||'[]');
- saved=new Set(products.map(el=>el.id).filter(id=>ids.includes(id)));
+ saved=new Set(Object.keys(registry).filter(id=>ids.includes(id)));
 }catch{storageOK=false}
 function paint(){
  for(const btn of all('.save'))btn.setAttribute('aria-pressed',saved.has(btn.dataset.save));
  const count=$('#saved b');
- count.hidden=!saved.size;count.textContent=saved.size;
+ count.hidden=false;count.textContent=saved.size;$('#saved').setAttribute('aria-label','Обране: '+saved.size);$('#favtitle').textContent='Обране ('+saved.size+')';
 }
 function toggle(id){
  if(saved.has(id))saved.delete(id);else saved.add(id);
@@ -42,22 +43,25 @@ function toggle(id){
  else notify(!storageOK?'Обране доступне лише до закриття сторінки.':saved.has(id)?'Додано до обраного':'Вилучено з обраного');
 }
 function showList(){
- const list=$('#list');
- list.textContent=saved.size?'':'В обраному поки немає товарів.';
- if(!storageOK)list.append(' Збереження після закриття сторінки недоступне.');
+ const list=$('#list');list.replaceChildren();$('#clear-favorites').hidden=!saved.size;$('#clear-confirm').hidden=true;
+ if(!saved.size){list.innerHTML='<section class="fav-empty"><svg class="ico" aria-hidden="true"><use href="#heart"/></svg><h3>Ваше обране поки порожнє</h3><p>Зберігайте цукерки та подарункові набори, які припали вам до душі.</p><a class="btn" href="catalog.html">Перейти до каталогу</a></section>';}
+ if(!storageOK)list.append('Збереження після закриття сторінки недоступне.');
  for(const id of saved){
-  const item=document.getElementById(id);
-  const row=document.createElement('div'),go=document.createElement('button'),remove=document.createElement('button');
-  go.textContent=item.querySelector('h3').textContent+' · '+item.dataset.price+' грн';
-  go.onclick=()=>{$('dialog').close();item.querySelector('.photo').focus();item.scrollIntoView({block:'center'})};
-  remove.textContent='×';remove.dataset.save=id;remove.setAttribute('aria-label','Вилучити '+go.textContent);
-  row.append(item.querySelector('img').cloneNode(),go,remove);list.append(row);
+  const data=registry[id],row=document.createElement('div'),go=document.createElement('a'),remove=document.createElement('button'),img=document.createElement('img'),copy=document.createElement('span'),price=document.createElement('small');
+  go.href='catalog.html#'+id;go.className='fav-go';img.src=data.image;img.alt='';copy.textContent=data.name;price.textContent=data.price+' грн';copy.append(price);go.append(img,copy);
+  go.onclick=e=>{if($('#catalog-filters')){e.preventDefault();$('dialog').close();if(location.hash==='#'+id)window.dispatchEvent(new Event('hashchange'));else location.hash=id;}};
+  remove.textContent='×';remove.dataset.save=id;remove.setAttribute('aria-label','Вилучити '+data.name);row.append(go,remove);list.append(row);
  }
 }
 paint();
 $('#saved').onclick=()=>{showList();$('dialog').showModal()};
 $('#close').onclick=()=>$('dialog').close();
-$('dialog').onclick=e=>{if(e.clientX<$('dialog').getBoundingClientRect().left)$('dialog').close()};
+$('dialog').onclick=e=>{if(e.target===$('dialog')&&e.clientX<$('dialog').getBoundingClientRect().left)$('dialog').close()};
+$('#clear-favorites').onclick=()=>{$('#clear-confirm').hidden=false;$('#cancel-clear').focus()};
+$('#cancel-clear').onclick=()=>{$('#clear-confirm').hidden=true;$('#clear-favorites').focus()};
+$('#confirm-clear').onclick=()=>{saved.clear();try{localStorage.setItem('mity.favorites','[]');storageOK=true}catch{storageOK=false}paint();showList();$('#close').focus()};
+window.addEventListener('storage',e=>{if(e.key==='mity.favorites'){try{saved=new Set(JSON.parse(e.newValue||'[]').filter(id=>registry[id]));paint();if($('dialog').open)showList()}catch{}}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-social]');if(b)notify(b.dataset.social+' — демонстраційний контакт, посилання ще недоступне.')});
 
 // Перші три відповіді впливають на добір, бюджет обмежує його.
 const stages=[
@@ -112,7 +116,49 @@ function render(focus=false){
  }
  if(focus)$('#question h3').focus({preventScroll:true});
 }
+if($('#quiz')){
 $('#next').onclick=()=>{step++;render(true)};
 $('#prev').onclick=()=>{step--;render(true)};
 $('#reset').onclick=()=>{step=0;answers=[0];render(true)};
 render();
+}
+
+// Catalog: preserve original group order until an explicit price sort.
+if ($('#catalog-filters')) {
+ const search=$('#catalog-search'), sort=$('#catalog-sort');
+ const groups=['gifts','candies','extras'].map(id=>document.getElementById(id));
+ const entries=groups.flatMap(group=>[...group.querySelectorAll('article')].map(el=>({el,group,grid:el.parentElement,price:Number(el.dataset.price),quantity:el.querySelector('h3').textContent.match(/\((\d+) шт\./)?.[1]||'',text:el.querySelector('h3').textContent+' '+el.querySelector('.info p').textContent})));
+ const sorted=$('#sorted-results'), empty=$('#catalog-empty');
+ let category=new URLSearchParams(location.search).get('category')||'gifts',quantity='all';if(!['all','gifts','candies','extras'].includes(category))category='gifts';
+ const normalize=s=>s.toLocaleLowerCase('uk').normalize('NFC').replace(/[’ʼ‘`]/g,"'").trim();
+ function update(){
+  const words=normalize(search.value).split(/\s+/).filter(Boolean);
+  const matches=entries.filter(e=>(category==='all'||e.group.id===category)&&(category!=='gifts'||quantity==='all'||e.quantity===quantity)&&words.every(w=>normalize(e.text).includes(w)));
+  const visible=new Set(matches);const sorting=sort.value!=='default';
+  // Restore DOM nodes, not copies: favorites and original product IDs survive.
+  entries.forEach(e=>{e.grid.append(e.el);e.el.hidden=!visible.has(e)});
+  groups.forEach(g=>g.hidden=sorting||!matches.some(e=>e.group===g));
+  if(sorting){matches.sort((a,b)=>sort.value==='asc'?a.price-b.price:b.price-a.price);matches.forEach(e=>sorted.querySelector('.grid').append(e.el));}
+  sorted.hidden=!sorting||!matches.length;
+  $('#sort-note').hidden=!sorting||!matches.length;
+  $('#flavor-dashboard').hidden=!matches.some(e=>e.group.id==='candies');
+  empty.hidden=matches.length!==0;$('#delivery-banner').hidden=!matches.length;
+  $('#catalog-count').textContent='Знайдено товарів: '+matches.length;
+  $('#filter-quantity').hidden=category!=='gifts';
+  all('[data-category]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.category===category)));
+  all('[data-quantity]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.quantity===quantity)));
+ }
+ function reset(target=category){category=target;quantity='all';search.value='';sort.value='default';update();}
+ search.addEventListener('input',update);sort.addEventListener('change',update);
+ all('[data-category]').forEach(b=>b.addEventListener('click',()=>{category=b.dataset.category;quantity='all';update()}));
+ all('[data-quantity]').forEach(b=>b.addEventListener('click',()=>{quantity=b.dataset.quantity;update()}));
+ $('#catalog-reset').onclick=()=>{reset();search.focus()};
+ $('#empty-reset').onclick=()=>{reset();search.focus()};
+ $('#empty-gifts').onclick=()=>{reset('gifts');search.focus()};
+ function reveal(id){const e=entries.find(e=>e.el.id===id);if(e){reset(e.group.id);return e.el;}}
+ // Favorites may point to a product hidden by the current filters.
+
+ function followHash(){const el=reveal(location.hash.slice(1));if(el)requestAnimationFrame(()=>{all('.fav-highlight').forEach(x=>x.classList.remove('fav-highlight'));el.classList.add('fav-highlight');el.querySelector('.photo').focus({preventScroll:true});el.scrollIntoView({block:'center'});setTimeout(()=>el.classList.remove('fav-highlight'),4000)});}
+ window.addEventListener('hashchange',followHash);
+ update();if(location.hash)followHash();
+}

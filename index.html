@@ -37,13 +37,13 @@
         ></a>
         <nav id="nav">
           <a href="#top" aria-current="page">Головна</a
-          ><button data-soon="Каталог">Каталог</button
-          ><a href="#brand">Про бренд</a><a href="#faq">Доставка та контакти</a>
+          ><a href="catalog.html">Каталог</a><a href="#brand">Про бренд</a
+          ><a href="#faq">Доставка та контакти</a>
         </nav>
         <div class="tools">
           <button id="saved" aria-label="Обране">
             <svg aria-hidden="true" class="ico"><use href="#heart" /></svg
-            ><b hidden></b>
+            ><b>0</b>
           </button>
           <button data-soon="Кошик" aria-label="Кошик — ще недоступний">
             <svg aria-hidden="true" class="ico"><use href="#bag" /></svg
@@ -270,7 +270,7 @@
               Гірчинка темного шоколаду, ніжність молочного чи ягідна кислинка?
               Оберіть улюблений смак або відкрийте новий.
             </p>
-            <button class="btn" data-soon="Каталог">Обрати свій смак</button>
+            <a class="btn" href="catalog.html#candies">Обрати свій смак</a>
           </div>
           <img
             loading="lazy"
@@ -514,32 +514,77 @@
         </details>
       </section>
     </main>
-    <footer>
-      <div class="wrap">
-        <a href="#top" class="logo"
-          ><picture
-            ><source
-              media="(max-width: 999px)"
-              srcset="images/logo_sm_100_main.svg" />
-            <img
-              src="images/logo_big_220_main.svg"
-              alt="Мить — крафтові цукерки" /></picture
-        ></a>
-        <nav>
-          <a href="#top" aria-current="page">Головна</a
-          ><button data-soon="Каталог">Каталог</button
-          ><a href="#brand">Про бренд</a><a href="#faq">Доставка та контакти</a>
-        </nav>
-        <div>
-          Демонстраційні контакти<br /><button data-demo>Instagram</button> ·
-          <button data-demo>Telegram</button>
-        </div>
-        <small>Навчальний проєкт</small>
+    <footer class="site-footer">
+      <div class="wrap footer-grid">
+        <a class="logo" href="index.html"
+          ><img
+            src="images/logo_big_220_main.svg"
+            alt="Мить — крафтові цукерки"
+        /></a>
+        <section>
+          <h3>Каталог</h3>
+          <a href="catalog.html?category=gifts">Подарункові набори</a
+          ><a href="catalog.html?category=candies">Крафтові цукерки (1 шт.)</a
+          ><a href="catalog.html?category=extras">Доповнення до подарунка</a>
+        </section>
+        <section>
+          <h3>Інформація</h3>
+          <a href="index.html#brand">Про бренд</a
+          ><a href="index.html#faq">Доставка та оплата</a
+          ><button data-soon="Повернення">Повернення</button
+          ><button data-soon="Контакти">Контакти</button>
+        </section>
+        <section>
+          <h3>Зв’язатися з нами</h3>
+          <div class="socials">
+            <button
+              class="social viber"
+              data-social="Viber"
+              aria-label="Viber"
+              title="Viber"
+            >
+              ☎</button
+            ><button
+              class="social telegram"
+              data-social="Telegram"
+              aria-label="Telegram"
+              title="Telegram"
+            >
+              ➤</button
+            ><button
+              class="social instagram"
+              data-social="Instagram"
+              aria-label="Instagram"
+              title="Instagram"
+            >
+              ◎</button
+            ><button
+              class="social facebook"
+              data-social="Facebook"
+              aria-label="Facebook"
+              title="Facebook"
+            >
+              f
+            </button>
+          </div>
+          <p>Пн–Нд &nbsp; 9:00–20:00</p>
+          <small>Демонстраційні контакти</small>
+        </section>
+        <small class="footer-note">Навчальний проєкт</small>
       </div>
     </footer>
     <dialog aria-labelledby="favtitle">
       <button id="close" aria-label="Закрити">×</button>
-      <h2 id="favtitle">Обране</h2>
+      <h2 id="favtitle">Обране (0)</h2>
+      <div class="fav-actions">
+        <button id="clear-favorites">Очистити все</button>
+      </div>
+      <section id="clear-confirm" hidden>
+        <h3>Очистити обране?</h3>
+        <p>Усі збережені товари буде видалено зі списку.</p>
+        <button id="cancel-clear">Скасувати</button>
+        <button class="btn" id="confirm-clear">Очистити</button>
+      </section>
       <div id="list"></div>
     </dialog>
     <div role="status" id="toast"></div>

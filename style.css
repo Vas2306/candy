@@ -224,3 +224,13 @@ header .bar{min-height:76px;padding-block:8px}header .logo{display:flex;align-it
 .catalog .delivery-copy{width:42%}
 @media(max-width:900px){.catalog .delivery-copy{width:46%}}
 @media(max-width:600px){.catalog .delivery-banner{padding-right:20px;justify-content:flex-end}.catalog .delivery-copy{width:100%;text-align:right}.catalog .delivery-copy h2{text-align:right}}
+/* Mobile iOS: independent scroll surface, stationary header. */
+.site-scroll{display:contents}
+html.ios-scroll-shell,html.ios-scroll-shell body{height:100%;overflow:hidden;overscroll-behavior:none;scroll-behavior:auto;scroll-padding-top:0}
+html.ios-scroll-shell body{display:flex;flex-direction:column;height:100vh;height:100dvh;height:var(--shell-height,100dvh);min-height:0;isolation:isolate}
+html.ios-scroll-shell body>header{position:relative;top:auto;flex:0 0 auto;background:var(--paper);z-index:3;padding-top:env(safe-area-inset-top,0px)}
+html.ios-scroll-shell .site-scroll{display:block;flex:1 1 0;min-height:0;min-width:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;isolation:isolate;scroll-padding-top:12px;padding-bottom:env(safe-area-inset-bottom,0px)}
+html.ios-scroll-shell header nav.open{max-height:calc(var(--shell-height,100dvh) - 100px);overflow-y:auto;overscroll-behavior:contain}
+html.ios-scroll-shell dialog{max-height:var(--shell-height,100dvh);overscroll-behavior:contain}
+html.ios-scroll-shell body:has(dialog[open]) .site-scroll{overflow-y:hidden}
+html.ios-scroll-shell #toast:not(:empty){bottom:calc(22px + env(safe-area-inset-bottom,0px))}

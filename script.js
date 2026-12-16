@@ -1,6 +1,50 @@
 'use strict';
 const $ = s => document.querySelector(s);
 const all = s => [...document.querySelectorAll(s)];
+// iOS scroll shell. VisualViewport is used for height, not header coordinates.
+const scrollShell = $('.site-scroll');
+const iosDevice = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const shellMedia = matchMedia('(max-width: 1023px)');
+const shellActive = () => document.documentElement.classList.contains('ios-scroll-shell');
+function scrollTarget(el, block='start', smooth=true){
+ if(!shellActive()){el.scrollIntoView({block});return;}
+ const top=el===document.body?0:scrollShell.scrollTop+el.getBoundingClientRect().top-scrollShell.getBoundingClientRect().top-(block==='center'?(scrollShell.clientHeight-el.offsetHeight)/2:12);
+ scrollShell.scrollTo({top:Math.max(0,top),behavior:smooth&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'instant'});
+}
+function sizeShell(){
+ if(!shellActive())return;
+ const vv=window.visualViewport;
+ const height=vv&&Math.abs(vv.scale-1)<0.02?vv.height:window.innerHeight;
+ if(height>0)document.documentElement.style.setProperty('--shell-height',height+'px');
+}
+function syncShell(){
+ const enabled=iosDevice&&shellMedia.matches;
+ if(enabled===shellActive()){sizeShell();return;}
+ const y=shellActive()?scrollShell.scrollTop:window.scrollY;
+ document.documentElement.classList.toggle('ios-scroll-shell',enabled);
+ if(enabled){sizeShell();window.scrollTo(0,0);scrollShell.scrollTop=y;}
+ else{document.documentElement.style.removeProperty('--shell-height');window.scrollTo({top:y,behavior:'instant'});}
+}
+syncShell();
+if(shellMedia.addEventListener)shellMedia.addEventListener('change',syncShell);else shellMedia.addListener(syncShell);
+window.addEventListener('resize',syncShell);
+window.visualViewport?.addEventListener('resize',sizeShell);
+window.addEventListener('pageshow',syncShell);
+function shellHash(){
+ if(!shellActive())return;
+ let id;try{id=decodeURIComponent(location.hash.slice(1));}catch{return;}
+ const el=document.getElementById(id||'top');
+ if(el&&(!el.closest('article')||!$('#catalog-filters')))requestAnimationFrame(()=>scrollTarget(el,el.closest('article')?'center':'start',false));
+}
+window.addEventListener('hashchange',shellHash);
+window.addEventListener('load',()=>{if(location.hash)shellHash();});
+document.addEventListener('click',e=>{
+ if(!shellActive()||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+ const a=e.target.closest('a[href^="#"]');if(!a)return;
+ const hash=a.getAttribute('href');const el=document.getElementById(hash.slice(1));if(!el)return;
+ e.preventDefault();if(location.hash!==hash)history.pushState(null,'',hash);scrollTarget(el);
+});
+window.addEventListener('popstate',shellHash);
 let timer;
 function notify(message){
   clearTimeout(timer);
@@ -107,7 +151,7 @@ function render(focus=false){
   for(const {el} of picks){
    const b=document.createElement('button');
    b.textContent=el.querySelector('h3').textContent+' · '+el.dataset.price+' грн →';
-   b.onclick=()=>{location.hash=el.id;el.querySelector('.photo').focus({preventScroll:true});el.scrollIntoView({block:'center'})};
+   b.onclick=()=>{location.hash=el.id;el.querySelector('.photo').focus({preventScroll:true});scrollTarget(el,'center')};
    $('.result').append(b);
   }
   code='MITY-'+Math.floor(1000+Math.random()*9000);
@@ -158,7 +202,7 @@ if ($('#catalog-filters')) {
  function reveal(id){const e=entries.find(e=>e.el.id===id);if(e){reset(e.group.id);return e.el;}}
  // Favorites may point to a product hidden by the current filters.
 
- function followHash(){const el=reveal(location.hash.slice(1));if(el)requestAnimationFrame(()=>{all('.fav-highlight').forEach(x=>x.classList.remove('fav-highlight'));el.classList.add('fav-highlight');el.querySelector('.photo').focus({preventScroll:true});el.scrollIntoView({block:'center'});setTimeout(()=>el.classList.remove('fav-highlight'),4000)});}
+ function followHash(){const el=reveal(location.hash.slice(1));if(el)requestAnimationFrame(()=>{all('.fav-highlight').forEach(x=>x.classList.remove('fav-highlight'));el.classList.add('fav-highlight');el.querySelector('.photo').focus({preventScroll:true});scrollTarget(el,'center');setTimeout(()=>el.classList.remove('fav-highlight'),4000)});}
  window.addEventListener('hashchange',followHash);
  update();if(location.hash)followHash();
 }

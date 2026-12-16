@@ -1,592 +1,73 @@
-<!DOCTYPE html>
-<html lang="uk">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Мить — крафтові цукерки ручної роботи</title>
-    <link rel="icon" href="images/favicon.svg" />
-    <link rel="stylesheet" href="style.css" />
-    <script src="script.js" defer></script>
-  </head>
-  <body id="top">
-    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
-      <defs>
-        <symbol id="heart" viewBox="0 0 24 24">
-          <path d="M12 21 3.2 12A5.9 5.9 0 0 1 12 4.4 5.9 5.9 0 0 1 20.8 12Z" />
-        </symbol>
-        <symbol id="bag" viewBox="0 0 24 24">
-          <path d="M4 7h16l2 15H2L4 7ZM9 9V5a3 3 0 0 1 6 0v4" />
-        </symbol>
-        <symbol id="cart" viewBox="0 0 24 24">
-          <path d="M1 3h3l3 13h12l3-10H5" />
-          <circle cx="9" cy="20" r="1" />
-          <circle cx="18" cy="20" r="1" />
-        </symbol>
-      </defs>
-    </svg>
-    <header>
-      <div class="wrap bar">
-        <a href="#top" class="logo"
-          ><picture
-            ><source
-              media="(max-width: 999px)"
-              srcset="images/logo_sm_100.svg" />
-            <img
-              src="images/logo_big_220.svg"
-              alt="Мить — крафтові цукерки" /></picture
-        ></a>
-        <nav id="nav">
-          <a href="#top" aria-current="page">Головна</a
-          ><a href="catalog.html">Каталог</a><a href="#brand">Про бренд</a
-          ><a href="#faq">Доставка та контакти</a>
-        </nav>
-        <div class="tools">
-          <button id="saved" aria-label="Обране">
-            <svg aria-hidden="true" class="ico"><use href="#heart" /></svg
-            ><b>0</b>
-          </button>
-          <button data-soon="Кошик" aria-label="Кошик — ще недоступний">
-            <svg aria-hidden="true" class="ico"><use href="#bag" /></svg
-            ><b>0</b></button
-          ><button
-            id="menu"
-            aria-expanded="false"
-            aria-controls="nav"
-            aria-label="Меню"
-          >
-            ☰
-          </button>
-        </div>
-      </div>
-    </header>
-    <main>
-      <section class="hero">
-        <img
-          class="scene"
-          src="images/hero.png"
-          fetchpriority="high"
-          alt="Асорті шоколадних цукерок і подарункова коробка зі стрічкою"
-        />
-        <div class="wrap hero-inner">
-          <div>
-            <h1>Увага не потребує<br />приводу</h1>
-            <p>Різні смаки. Один жест турботи</p>
-            <a class="btn gold" href="#gifts">Обрати подарунок</a>
-          </div>
-          <ul>
-            <li><img src="images/icon236.png" alt="" />Ручна робота</li>
-            <li><img src="images/icon562.png" alt="" />Свіжість</li>
-            <li><img src="images/icon887.png" alt="" />Без консервантів</li>
-            <li><img src="images/icon1210.png" alt="" />Різноманіття смаків</li>
-            <li><img src="images/icon1539.png" alt="" />Готово до дарування</li>
-          </ul>
-        </div>
-      </section>
-      <section id="brand" class="wrap">
-        <h2>Про бренд</h2>
-        <p>
-          У «Мить» ми створюємо шоколадні цукерки вручну. Поєднуємо різні смаки
-          в одній коробці, щоб ви могли сказати «дякую», підтримати близьких або
-          потішити себе.
-        </p>
-      </section>
-      <section id="gifts" class="wrap pad">
-        <h2>Подарункові набори</h2>
-        <div class="grid">
-          <article id="box_01" data-price="280">
-            <button class="photo" data-soon="Сторінка товару">
-              <img
-                loading="lazy"
-                src="images/box_01.png"
-                alt="Велике асорті «Мить» (12 шт.)"
-              />
-            </button>
-            <button
-              class="save"
-              data-save="box_01"
-              aria-label="До обраного — Велике асорті «Мить» (12 шт.)"
-              aria-pressed="false"
-            >
-              <svg aria-hidden="true" class="ico"><use href="#heart" /></svg>
-            </button>
-            <div class="info">
-              <h3>
-                <button data-soon="Сторінка товару">
-                  Велике асорті «Мить» (12 шт.)
-                </button>
-              </h3>
-              <p>
-                Три види шоколаду в одній коробці для вечора у великій компанії.
-              </p>
-              <div class="buy">
-                <strong>280 грн</strong
-                ><button class="btn" data-soon="Кошик">
-                  <svg aria-hidden="true" class="ico"><use href="#cart" /></svg>
-                  До кошика
-                </button>
-              </div>
-              <div class="quick">
-                Швидке замовлення:
-                <span
-                  ><button data-demo>Viber</button
-                  ><button data-demo>Telegram</button></span
-                >
-              </div>
-            </div>
-          </article>
-          <article id="box_02" data-price="220">
-            <button class="photo" data-soon="Сторінка товару">
-              <img
-                loading="lazy"
-                src="images/box_02.png"
-                alt="Ніжна мить (9 шт.)"
-              />
-            </button>
-            <button
-              class="save"
-              data-save="box_02"
-              aria-label="До обраного — Ніжна мить (9 шт.)"
-              aria-pressed="false"
-            >
-              <svg aria-hidden="true" class="ico"><use href="#heart" /></svg>
-            </button>
-            <div class="info">
-              <h3>
-                <button data-soon="Сторінка товару">Ніжна мить (9 шт.)</button>
-              </h3>
-              <p>Дев’ять цукерок до чаю й довгої розмови з близькими.</p>
-              <div class="buy">
-                <strong>220 грн</strong
-                ><button class="btn" data-soon="Кошик">
-                  <svg aria-hidden="true" class="ico"><use href="#cart" /></svg>
-                  До кошика
-                </button>
-              </div>
-              <div class="quick">
-                Швидке замовлення:
-                <span
-                  ><button data-demo>Viber</button
-                  ><button data-demo>Telegram</button></span
-                >
-              </div>
-            </div>
-          </article>
-          <article id="box_03" data-price="110">
-            <button class="photo" data-soon="Сторінка товару">
-              <img
-                loading="lazy"
-                src="images/box_03.png"
-                alt="Комплімент (4 шт.)"
-              />
-            </button>
-            <button
-              class="save"
-              data-save="box_03"
-              aria-label="До обраного — Комплімент (4 шт.)"
-              aria-pressed="false"
-            >
-              <svg aria-hidden="true" class="ico"><use href="#heart" /></svg>
-            </button>
-            <div class="info">
-              <h3>
-                <button data-soon="Сторінка товару">Комплімент (4 шт.)</button>
-              </h3>
-              <p>Чотири цукерки з атласним бантом, щоб сказати «дякую».</p>
-              <div class="buy">
-                <strong>110 грн</strong
-                ><button class="btn" data-soon="Кошик">
-                  <svg aria-hidden="true" class="ico"><use href="#cart" /></svg>
-                  До кошика
-                </button>
-              </div>
-              <div class="quick">
-                Швидке замовлення:
-                <span
-                  ><button data-demo>Viber</button
-                  ><button data-demo>Telegram</button></span
-                >
-              </div>
-            </div>
-          </article>
-          <article id="box_04" data-price="85">
-            <button class="photo" data-soon="Сторінка товару">
-              <img
-                loading="lazy"
-                src="images/box_04.png"
-                alt="Маленька радість (3 шт.)"
-              />
-            </button>
-            <button
-              class="save"
-              data-save="box_04"
-              aria-label="До обраного — Маленька радість (3 шт.)"
-              aria-pressed="false"
-            >
-              <svg aria-hidden="true" class="ico"><use href="#heart" /></svg>
-            </button>
-            <div class="info">
-              <h3>
-                <button data-soon="Сторінка товару">
-                  Маленька радість (3 шт.)
-                </button>
-              </h3>
-              <p>Три різні смаки для солодкої паузи або теплого «дякую».</p>
-              <div class="buy">
-                <strong>85 грн</strong
-                ><button class="btn" data-soon="Кошик">
-                  <svg aria-hidden="true" class="ico"><use href="#cart" /></svg>
-                  До кошика
-                </button>
-              </div>
-              <div class="quick">
-                Швидке замовлення:
-                <span
-                  ><button data-demo>Viber</button
-                  ><button data-demo>Telegram</button></span
-                >
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
-      <section id="quiz">
-        <div class="wrap">
-          <h2>Шоколадний сомельє</h2>
-          <p>Доберемо подарунок за чотири кроки</p>
-          <div id="steps"></div>
-          <div id="question"></div>
-          <div class="actions">
-            <button id="prev">Назад</button
-            ><button id="next" class="btn gold">Далі →</button
-            ><button id="reset">Скинути фільтри</button>
-          </div>
-        </div>
-      </section>
-      <div class="wrap pad stories">
-        <section>
-          <div>
-            <h2>Який смак ваш?</h2>
-            <p>
-              Гірчинка темного шоколаду, ніжність молочного чи ягідна кислинка?
-              Оберіть улюблений смак або відкрийте новий.
-            </p>
-            <a class="btn" href="catalog.html#candies">Обрати свій смак</a>
-          </div>
-          <img
-            loading="lazy"
-            src="images/Macro_shot.png"
-            alt="Шоколадні трюфелі й цукерка у формі серця"
-          />
-        </section>
-        <section>
-          <img
-            loading="lazy"
-            src="images/moment_meeting.png"
-            alt="Подруги за кавою з коробкою цукерок"
-          />
-          <div>
-            <h2>Мить для кожного</h2>
-            <h3>Для близьких</h3>
-            <p>
-              Візьміть асорті на зустріч із подругою. За кавою обміняйтеся
-              новинами й оберіть улюблену цукерку.
-            </p>
-            <h3>Для себе</h3>
-            <p>
-              Заваріть улюблений чай, відкладіть телефон і дайте шоколаду
-              повільно розтанути на язиці.
-            </p>
-          </div>
-        </section>
-      </div>
-      <section class="promo">
-        <img
-          loading="lazy"
-          class="scene"
-          src="images/Hero_01.png"
-          alt="Велике асорті з дванадцяти цукерок"
-        />
-        <div class="wrap">
-          <h2>+2 цукерки у подарунок</h2>
-          <p>До великого асорті «Мить»</p>
-          <a class="btn gold" href="#box_01">Обрати асорті</a>
-        </div>
-      </section>
-      <section class="wrap pad extras">
-        <h2>Доповніть свою мить</h2>
-        <div class="grid">
-          <article id="extra4" data-price="50">
-            <button class="photo" data-soon="Сторінка товару">
-              <img loading="lazy" src="images/extra4.png" alt="Дрип-кава" />
-            </button>
-            <button
-              class="save"
-              data-save="extra4"
-              aria-label="До обраного — Дрип-кава"
-              aria-pressed="false"
-            >
-              <svg aria-hidden="true" class="ico"><use href="#heart" /></svg>
-            </button>
-            <div class="info">
-              <h3><button data-soon="Сторінка товару">Дрип-кава</button></h3>
-              <p>Додайте до набору каву, яку легко заварити просто в чашці.</p>
-              <div class="buy">
-                <strong>50 грн</strong
-                ><button class="btn" data-soon="Кошик">
-                  <svg aria-hidden="true" class="ico"><use href="#cart" /></svg>
-                  До кошика
-                </button>
-              </div>
-              <div class="quick">
-                Швидке замовлення:
-                <span
-                  ><button data-demo>Viber</button
-                  ><button data-demo>Telegram</button></span
-                >
-              </div>
-            </div>
-          </article>
-          <article id="extra1" data-price="50">
-            <button class="photo" data-soon="Сторінка товару">
-              <img loading="lazy" src="images/extra1.png" alt="Листовий чай" />
-            </button>
-            <button
-              class="save"
-              data-save="extra1"
-              aria-label="До обраного — Листовий чай"
-              aria-pressed="false"
-            >
-              <svg aria-hidden="true" class="ico"><use href="#heart" /></svg>
-            </button>
-            <div class="info">
-              <h3><button data-soon="Сторінка товару">Листовий чай</button></h3>
-              <p>
-                Заваріть ароматний чай і порівняйте, як він смакує з різними
-                цукерками.
-              </p>
-              <div class="buy">
-                <strong>50 грн</strong
-                ><button class="btn" data-soon="Кошик">
-                  <svg aria-hidden="true" class="ico"><use href="#cart" /></svg>
-                  До кошика
-                </button>
-              </div>
-              <div class="quick">
-                Швидке замовлення:
-                <span
-                  ><button data-demo>Viber</button
-                  ><button data-demo>Telegram</button></span
-                >
-              </div>
-            </div>
-          </article>
-          <article id="extra2" data-price="50">
-            <button class="photo" data-soon="Сторінка товару">
-              <img
-                loading="lazy"
-                src="images/extra2.png"
-                alt="Свічка з натурального воску"
-              />
-            </button>
-            <button
-              class="save"
-              data-save="extra2"
-              aria-label="До обраного — Свічка з натурального воску"
-              aria-pressed="false"
-            >
-              <svg aria-hidden="true" class="ico"><use href="#heart" /></svg>
-            </button>
-            <div class="info">
-              <h3>
-                <button data-soon="Сторінка товару">
-                  Свічка з натурального воску
-                </button>
-              </h3>
-              <p>
-                Запаліть свічку, поки заварюється чай. Вечір для двох
-                починається.
-              </p>
-              <div class="buy">
-                <strong>50 грн</strong
-                ><button class="btn" data-soon="Кошик">
-                  <svg aria-hidden="true" class="ico"><use href="#cart" /></svg>
-                  До кошика
-                </button>
-              </div>
-              <div class="quick">
-                Швидке замовлення:
-                <span
-                  ><button data-demo>Viber</button
-                  ><button data-demo>Telegram</button></span
-                >
-              </div>
-            </div>
-          </article>
-          <article id="extra3" data-price="50">
-            <button class="photo" data-soon="Сторінка товару">
-              <img
-                loading="lazy"
-                src="images/extra3.png"
-                alt="Дизайнерська листівка"
-              />
-            </button>
-            <button
-              class="save"
-              data-save="extra3"
-              aria-label="До обраного — Дизайнерська листівка"
-              aria-pressed="false"
-            >
-              <svg aria-hidden="true" class="ico"><use href="#heart" /></svg>
-            </button>
-            <div class="info">
-              <h3>
-                <button data-soon="Сторінка товару">
-                  Дизайнерська листівка
-                </button>
-              </h3>
-              <p>Додайте кілька теплих слів від руки до коробки з бантом.</p>
-              <div class="buy">
-                <strong>50 грн</strong
-                ><button class="btn" data-soon="Кошик">
-                  <svg aria-hidden="true" class="ico"><use href="#cart" /></svg>
-                  До кошика
-                </button>
-              </div>
-              <div class="quick">
-                Швидке замовлення:
-                <span
-                  ><button data-demo>Viber</button
-                  ><button data-demo>Telegram</button></span
-                >
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
-      <section class="wrap reviews">
-        <h2>Відгуки</h2>
-        <p>Демонстраційні відгуки для навчального проєкту</p>
-        <div class="grid">
-          <blockquote>
-            <p>
-              Дуже гарне пакування. Саме той маленький подарунок, який хочеться
-              вручити близькій людині.
-            </p>
-            <strong>Олена</strong> <small>08.12.2026</small>
-          </blockquote>
-          <blockquote>
-            <p>
-              Сподобалося різноманіття смаків. Особливо цукерки з малиновим
-              декором.
-            </p>
-            <strong>Ірина</strong> <small>09.12.2026</small>
-          </blockquote>
-          <blockquote>
-            <p>Елегантний набір. Листівка чудово доповнює подарунок.</p>
-            <strong>Андрій</strong> <small>10.12.2026</small>
-          </blockquote>
-          <blockquote>
-            <p>
-              Приємний шоколадний смак. Хотілося б ще більше варіантів маленьких
-              наборів.
-            </p>
-            <strong>Марія</strong> <small>11.12.2026</small>
-          </blockquote>
-        </div>
-      </section>
-      <section id="faq" class="wrap pad">
-        <h2>Поширені запитання</h2>
-        <details>
-          <summary>Який термін придатності цукерок?</summary>
-          Для великого асорті «Мить» — 30 днів. Зберігайте за температури 18 ± 3
-          °C та відносної вологості до 75%.
-        </details>
-        <details>
-          <summary>Як довго виготовляється набір?</summary>
-          Велике асорті виготовляємо під замовлення за 1–2 дні. Подарункова
-          коробка з атласним бантом входить у вартість.
-        </details>
-        <details>
-          <summary>Які є способи доставки?</summary>
-          Нова пошта й Укрпошта — за тарифами перевізника. Доставка до точки
-          видачі ROZETKA — 49 грн. Від 1 200 грн доставка безкоштовна для всіх
-          служб.
-        </details>
-      </section>
-    </main>
-    <footer class="site-footer">
-      <div class="wrap footer-grid">
-        <a class="logo" href="index.html"
-          ><img
-            src="images/logo_big_220_main.svg"
-            alt="Мить — крафтові цукерки"
-        /></a>
-        <section>
-          <h3>Каталог</h3>
-          <a href="catalog.html?category=gifts">Подарункові набори</a
-          ><a href="catalog.html?category=candies">Крафтові цукерки (1 шт.)</a
-          ><a href="catalog.html?category=extras">Доповнення до подарунка</a>
-        </section>
-        <section>
-          <h3>Інформація</h3>
-          <a href="index.html#brand">Про бренд</a
-          ><a href="index.html#faq">Доставка та оплата</a
-          ><button data-soon="Повернення">Повернення</button
-          ><button data-soon="Контакти">Контакти</button>
-        </section>
-        <section>
-          <h3>Зв’язатися з нами</h3>
-          <div class="socials">
-            <button
-              class="social viber"
-              data-social="Viber"
-              aria-label="Viber"
-              title="Viber"
-            >
-              ☎</button
-            ><button
-              class="social telegram"
-              data-social="Telegram"
-              aria-label="Telegram"
-              title="Telegram"
-            >
-              ➤</button
-            ><button
-              class="social instagram"
-              data-social="Instagram"
-              aria-label="Instagram"
-              title="Instagram"
-            >
-              ◎</button
-            ><button
-              class="social facebook"
-              data-social="Facebook"
-              aria-label="Facebook"
-              title="Facebook"
-            >
-              f
-            </button>
-          </div>
-          <p>Пн–Нд &nbsp; 9:00–20:00</p>
-          <small>Демонстраційні контакти</small>
-        </section>
-        <small class="footer-note">Навчальний проєкт</small>
-      </div>
-    </footer>
-    <dialog aria-labelledby="favtitle">
-      <button id="close" aria-label="Закрити">×</button>
-      <h2 id="favtitle">Обране (0)</h2>
-      <div class="fav-actions">
-        <button id="clear-favorites">Очистити все</button>
-      </div>
-      <section id="clear-confirm" hidden>
-        <h3>Очистити обране?</h3>
-        <p>Усі збережені товари буде видалено зі списку.</p>
-        <button id="cancel-clear">Скасувати</button>
-        <button class="btn" id="confirm-clear">Очистити</button>
-      </section>
-      <div id="list"></div>
-    </dialog>
-    <div role="status" id="toast"></div>
-  </body>
-</html>
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Мить — крафтові цукерки ручної роботи</title><link rel="icon" href="images/favicon.svg"><link rel="stylesheet" href="style.css"><script src="script.js" defer></script></head>
+<body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 3.2 12A5.9 5.9 0 0 1 12 4.4 5.9 5.9 0 0 1 20.8 12Z"/></symbol>
+<symbol id="bag" viewBox="0 0 24 24"><path d="M4 7h16l2 15H2L4 7ZM9 9V5a3 3 0 0 1 6 0v4"/></symbol>
+<symbol id="cart" viewBox="0 0 24 24"><path d="M1 3h3l3 13h12l3-10H5"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></symbol></defs></svg>
+<header><div class="wrap bar"><a href="#top" class="logo"><picture><source media="(max-width: 999px)" srcset="images/logo_sm_100.svg"><img src="images/logo_big_220.svg" alt="Мить — крафтові цукерки"></picture></a><nav id="nav"><a href="#top" aria-current="page">Головна</a><a href="catalog.html">Каталог</a><a href="#brand">Про бренд</a><a href="#faq">Доставка та контакти</a></nav>
+<div class="tools"><button id="saved" aria-label="Обране"><svg aria-hidden="true" class="ico"><use href="#heart"/></svg><b>0</b></button>
+<button data-soon="Кошик" aria-label="Кошик — ще недоступний"><svg aria-hidden="true" class="ico"><use href="#bag"/></svg><b>0</b></button><button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Меню">☰</button></div></div></header>
+<div class="site-scroll">
+<main>
+<section class="hero"><img class="scene" src="images/hero.png" fetchpriority="high" alt="Асорті шоколадних цукерок і подарункова коробка зі стрічкою">
+<div class="wrap hero-inner"><div><h1>Увага не потребує<br>приводу</h1><p>Різні смаки. Один жест турботи</p><a class="btn gold" href="#gifts">Обрати подарунок</a></div><ul><li><img src="images/icon236.png" alt="">Ручна робота</li><li><img src="images/icon562.png" alt="">Свіжість</li><li><img src="images/icon887.png" alt="">Без консервантів</li><li><img src="images/icon1210.png" alt="">Різноманіття смаків</li><li><img src="images/icon1539.png" alt="">Готово до дарування</li></ul></div></section>
+<section id="brand" class="wrap"><h2>Про бренд</h2><p>У «Мить» ми створюємо шоколадні цукерки вручну. Поєднуємо різні смаки в одній коробці, щоб ви могли сказати «дякую», підтримати близьких або потішити себе.</p></section>
+<section id="gifts" class="wrap pad"><h2>Подарункові набори</h2><div class="grid"><article id="box_01" data-price="280">
+<button class="photo" data-soon="Сторінка товару"><img loading="lazy" src="images/box_01.png" alt="Велике асорті «Мить» (12 шт.)"></button>
+<button class="save" data-save="box_01" aria-label="До обраного — Велике асорті «Мить» (12 шт.)" aria-pressed="false"><svg aria-hidden="true" class="ico"><use href="#heart"/></svg></button>
+<div class="info"><h3><button data-soon="Сторінка товару">Велике асорті «Мить» (12 шт.)</button></h3><p>Три види шоколаду в одній коробці для вечора у великій компанії.</p>
+<div class="buy"><strong>280 грн</strong><button class="btn" data-soon="Кошик"><svg aria-hidden="true" class="ico"><use href="#cart"/></svg> До кошика</button></div>
+<div class="quick">Швидке замовлення: <span><button data-demo>Viber</button><button data-demo>Telegram</button></span></div></div></article><article id="box_02" data-price="220">
+<button class="photo" data-soon="Сторінка товару"><img loading="lazy" src="images/box_02.png" alt="Ніжна мить (9 шт.)"></button>
+<button class="save" data-save="box_02" aria-label="До обраного — Ніжна мить (9 шт.)" aria-pressed="false"><svg aria-hidden="true" class="ico"><use href="#heart"/></svg></button>
+<div class="info"><h3><button data-soon="Сторінка товару">Ніжна мить (9 шт.)</button></h3><p>Дев’ять цукерок до чаю й довгої розмови з близькими.</p>
+<div class="buy"><strong>220 грн</strong><button class="btn" data-soon="Кошик"><svg aria-hidden="true" class="ico"><use href="#cart"/></svg> До кошика</button></div>
+<div class="quick">Швидке замовлення: <span><button data-demo>Viber</button><button data-demo>Telegram</button></span></div></div></article><article id="box_03" data-price="110">
+<button class="photo" data-soon="Сторінка товару"><img loading="lazy" src="images/box_03.png" alt="Комплімент (4 шт.)"></button>
+<button class="save" data-save="box_03" aria-label="До обраного — Комплімент (4 шт.)" aria-pressed="false"><svg aria-hidden="true" class="ico"><use href="#heart"/></svg></button>
+<div class="info"><h3><button data-soon="Сторінка товару">Комплімент (4 шт.)</button></h3><p>Чотири цукерки з атласним бантом, щоб сказати «дякую».</p>
+<div class="buy"><strong>110 грн</strong><button class="btn" data-soon="Кошик"><svg aria-hidden="true" class="ico"><use href="#cart"/></svg> До кошика</button></div>
+<div class="quick">Швидке замовлення: <span><button data-demo>Viber</button><button data-demo>Telegram</button></span></div></div></article><article id="box_04" data-price="85">
+<button class="photo" data-soon="Сторінка товару"><img loading="lazy" src="images/box_04.png" alt="Маленька радість (3 шт.)"></button>
+<button class="save" data-save="box_04" aria-label="До обраного — Маленька радість (3 шт.)" aria-pressed="false"><svg aria-hidden="true" class="ico"><use href="#heart"/></svg></button>
+<div class="info"><h3><button data-soon="Сторінка товару">Маленька радість (3 шт.)</button></h3><p>Три різні смаки для солодкої паузи або теплого «дякую».</p>
+<div class="buy"><strong>85 грн</strong><button class="btn" data-soon="Кошик"><svg aria-hidden="true" class="ico"><use href="#cart"/></svg> До кошика</button></div>
+<div class="quick">Швидке замовлення: <span><button data-demo>Viber</button><button data-demo>Telegram</button></span></div></div></article></div></section>
+<section id="quiz"><div class="wrap"><h2>Шоколадний сомельє</h2><p>Доберемо подарунок за чотири кроки</p><div id="steps"></div><div id="question"></div><div class="actions"><button id="prev">Назад</button><button id="next" class="btn gold">Далі →</button><button id="reset">Скинути фільтри</button></div></div></section>
+<div class="wrap pad stories">
+<section><div><h2>Який смак ваш?</h2><p>Гірчинка темного шоколаду, ніжність молочного чи ягідна кислинка? Оберіть улюблений смак або відкрийте новий.</p><a class="btn" href="catalog.html#candies">Обрати свій смак</a></div><img loading="lazy" src="images/Macro_shot.png" alt="Шоколадні трюфелі й цукерка у формі серця"></section>
+<section><img loading="lazy" src="images/moment_meeting.png" alt="Подруги за кавою з коробкою цукерок"><div><h2>Мить для кожного</h2><h3>Для близьких</h3><p>Візьміть асорті на зустріч із подругою. За кавою обміняйтеся новинами й оберіть улюблену цукерку.</p><h3>Для себе</h3><p>Заваріть улюблений чай, відкладіть телефон і дайте шоколаду повільно розтанути на язиці.</p></div></section></div>
+<section class="promo"><img loading="lazy" class="scene" src="images/Hero_01.png" alt="Велике асорті з дванадцяти цукерок"><div class="wrap"><h2>+2 цукерки у подарунок</h2><p>До великого асорті «Мить»</p><a class="btn gold" href="#box_01">Обрати асорті</a></div></section>
+<section class="wrap pad extras"><h2>Доповніть свою мить</h2><div class="grid"><article id="extra4" data-price="50">
+<button class="photo" data-soon="Сторінка товару"><img loading="lazy" src="images/extra4.png" alt="Дрип-кава"></button>
+<button class="save" data-save="extra4" aria-label="До обраного — Дрип-кава" aria-pressed="false"><svg aria-hidden="true" class="ico"><use href="#heart"/></svg></button>
+<div class="info"><h3><button data-soon="Сторінка товару">Дрип-кава</button></h3><p>Додайте до набору каву, яку легко заварити просто в чашці.</p>
+<div class="buy"><strong>50 грн</strong><button class="btn" data-soon="Кошик"><svg aria-hidden="true" class="ico"><use href="#cart"/></svg> До кошика</button></div>
+<div class="quick">Швидке замовлення: <span><button data-demo>Viber</button><button data-demo>Telegram</button></span></div></div></article><article id="extra1" data-price="50">
+<button class="photo" data-soon="Сторінка товару"><img loading="lazy" src="images/extra1.png" alt="Листовий чай"></button>
+<button class="save" data-save="extra1" aria-label="До обраного — Листовий чай" aria-pressed="false"><svg aria-hidden="true" class="ico"><use href="#heart"/></svg></button>
+<div class="info"><h3><button data-soon="Сторінка товару">Листовий чай</button></h3><p>Заваріть ароматний чай і порівняйте, як він смакує з різними цукерками.</p>
+<div class="buy"><strong>50 грн</strong><button class="btn" data-soon="Кошик"><svg aria-hidden="true" class="ico"><use href="#cart"/></svg> До кошика</button></div>
+<div class="quick">Швидке замовлення: <span><button data-demo>Viber</button><button data-demo>Telegram</button></span></div></div></article><article id="extra2" data-price="50">
+<button class="photo" data-soon="Сторінка товару"><img loading="lazy" src="images/extra2.png" alt="Свічка з натурального воску"></button>
+<button class="save" data-save="extra2" aria-label="До обраного — Свічка з натурального воску" aria-pressed="false"><svg aria-hidden="true" class="ico"><use href="#heart"/></svg></button>
+<div class="info"><h3><button data-soon="Сторінка товару">Свічка з натурального воску</button></h3><p>Запаліть свічку, поки заварюється чай. Вечір для двох починається.</p>
+<div class="buy"><strong>50 грн</strong><button class="btn" data-soon="Кошик"><svg aria-hidden="true" class="ico"><use href="#cart"/></svg> До кошика</button></div>
+<div class="quick">Швидке замовлення: <span><button data-demo>Viber</button><button data-demo>Telegram</button></span></div></div></article><article id="extra3" data-price="50">
+<button class="photo" data-soon="Сторінка товару"><img loading="lazy" src="images/extra3.png" alt="Дизайнерська листівка"></button>
+<button class="save" data-save="extra3" aria-label="До обраного — Дизайнерська листівка" aria-pressed="false"><svg aria-hidden="true" class="ico"><use href="#heart"/></svg></button>
+<div class="info"><h3><button data-soon="Сторінка товару">Дизайнерська листівка</button></h3><p>Додайте кілька теплих слів від руки до коробки з бантом.</p>
+<div class="buy"><strong>50 грн</strong><button class="btn" data-soon="Кошик"><svg aria-hidden="true" class="ico"><use href="#cart"/></svg> До кошика</button></div>
+<div class="quick">Швидке замовлення: <span><button data-demo>Viber</button><button data-demo>Telegram</button></span></div></div></article></div></section>
+<section class="wrap reviews"><h2>Відгуки</h2><p>Демонстраційні відгуки для навчального проєкту</p><div class="grid"><blockquote><p>Дуже гарне пакування. Саме той маленький подарунок, який хочеться вручити близькій людині.</p><strong>Олена</strong> <small>08.12.2026</small></blockquote><blockquote><p>Сподобалося різноманіття смаків. Особливо цукерки з малиновим декором.</p><strong>Ірина</strong> <small>09.12.2026</small></blockquote><blockquote><p>Елегантний набір. Листівка чудово доповнює подарунок.</p><strong>Андрій</strong> <small>10.12.2026</small></blockquote><blockquote><p>Приємний шоколадний смак. Хотілося б ще більше варіантів маленьких наборів.</p><strong>Марія</strong> <small>11.12.2026</small></blockquote></div></section>
+<section id="faq" class="wrap pad"><h2>Поширені запитання</h2>
+<details><summary>Який термін придатності цукерок?</summary>Для великого асорті «Мить» — 30 днів. Зберігайте за температури 18 ± 3 °C та відносної вологості до 75%.</details>
+<details><summary>Як довго виготовляється набір?</summary>Велике асорті виготовляємо під замовлення за 1–2 дні. Подарункова коробка з атласним бантом входить у вартість.</details>
+<details><summary>Які є способи доставки?</summary>Нова пошта й Укрпошта — за тарифами перевізника. Доставка до точки видачі ROZETKA — 49 грн. Від 1 200 грн доставка безкоштовна для всіх служб.</details></section>
+</main>
+<footer class="site-footer"><div class="wrap footer-grid"><a class="logo" href="index.html"><img src="images/logo_big_220_main.svg" alt="Мить — крафтові цукерки"></a><section><h3>Каталог</h3><a href="catalog.html?category=gifts">Подарункові набори</a><a href="catalog.html?category=candies">Крафтові цукерки (1 шт.)</a><a href="catalog.html?category=extras">Доповнення до подарунка</a></section><section><h3>Інформація</h3><a href="index.html#brand">Про бренд</a><a href="index.html#faq">Доставка та оплата</a><button data-soon="Повернення">Повернення</button><button data-soon="Контакти">Контакти</button></section><section><h3>Зв’язатися з нами</h3><div class="socials"><button class="social viber" data-social="Viber" aria-label="Viber" title="Viber">☎</button><button class="social telegram" data-social="Telegram" aria-label="Telegram" title="Telegram">➤</button><button class="social instagram" data-social="Instagram" aria-label="Instagram" title="Instagram">◎</button><button class="social facebook" data-social="Facebook" aria-label="Facebook" title="Facebook">f</button></div><p>Пн–Нд &nbsp; 9:00–20:00</p><small>Демонстраційні контакти</small></section><small class="footer-note">Навчальний проєкт</small></div></footer>
+</div>
+<dialog aria-labelledby="favtitle"><button id="close" aria-label="Закрити">×</button><h2 id="favtitle">Обране (0)</h2><div class="fav-actions"><button id="clear-favorites">Очистити все</button></div><section id="clear-confirm" hidden><h3>Очистити обране?</h3><p>Усі збережені товари буде видалено зі списку.</p><button id="cancel-clear">Скасувати</button> <button class="btn" id="confirm-clear">Очистити</button></section><div id="list"></div></dialog><div role="status" id="toast"></div>
+</body></html>

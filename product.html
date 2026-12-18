@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+
+<html lang="uk"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Товар — Мить</title><link href="images/favicon.svg" rel="icon"/><link href="style.css" rel="stylesheet"/><script defer="" src="script.js"></script><script defer src="cart-store.js"></script><script defer src="product.js"></script></head>
+<body id="top" class="product-page">
+<svg aria-hidden="true" height="0" style="position:absolute" width="0"><defs>
+<symbol id="heart" viewbox="0 0 24 24"><path d="M12 21 3.2 12A5.9 5.9 0 0 1 12 4.4 5.9 5.9 0 0 1 20.8 12Z"></path></symbol>
+<symbol id="bag" viewbox="0 0 24 24"><path d="M4 7h16l2 15H2L4 7ZM9 9V5a3 3 0 0 1 6 0v4"></path></symbol>
+<symbol id="cart" viewbox="0 0 24 24"><path d="M1 3h3l3 13h12l3-10H5"></path><circle cx="9" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></symbol></defs></svg>
+<header><div class="wrap bar"><a class="logo" href="index.html"><img src="images/logo_sm_100.svg" alt="Мить" width="100" height="74"></a><nav id="nav"><a href="index.html">Головна</a><a aria-current="page" href="catalog.html">Каталог</a><a href="index.html#brand">Про бренд</a><a href="index.html#faq">Доставка та контакти</a></nav>
+<div class="tools"><button aria-label="Обране" id="saved"><svg aria-hidden="true" class="ico"><use href="#heart"></use></svg><b>0</b></button>
+<button aria-label="Кошик: 0 од." data-cart-link><svg aria-hidden="true" class="ico"><use href="#bag"></use></svg><b>0</b></button><button aria-controls="nav" aria-expanded="false" aria-label="Меню" id="menu">☰</button></div></div></header>
+<div class="site-scroll">
+<main class="product-main" id="product-main">
+ <noscript><div class="wrap empty-state"><h1>Сторінка товару</h1><p>Увімкніть JavaScript для перегляду товару.</p><a class="btn" href="catalog.html">До каталогу</a></div></noscript>
+ <section id="pdp-not-found" class="wrap empty-state" hidden><h1>Товар не знайдено</h1><p>Перейдіть до каталогу, щоб обрати свою мить.</p><a class="btn" href="catalog.html?category=all">До каталогу</a></section>
+ <div id="pdp-content" hidden>
+  <div class="wrap">
+   <nav class="pdp-crumb" aria-label="Хлібні крихти"><a href="index.html">Головна</a><span aria-hidden="true">›</span><a id="pdp-catalog-link" href="catalog.html">Каталог</a><span aria-hidden="true">›</span><span id="pdp-crumb-name" aria-current="page"></span></nav>
+   <section class="pdp-intro" aria-label="Інформація про товар">
+    <div class="pdp-gallery" id="pdp-gallery" aria-label="Фотографії товару">
+     <div class="pdp-main-photo">
+      <button id="pdp-image-button" type="button" aria-label="Збільшити фото"><img id="pdp-image" alt=""></button>
+      <button id="pdp-prev" class="pdp-arrow pdp-prev" type="button" aria-label="Попереднє фото">‹</button>
+      <button id="pdp-next" class="pdp-arrow pdp-next" type="button" aria-label="Наступне фото">›</button>
+      <button id="pdp-enlarge" type="button" aria-label="Збільшити фото"><svg aria-hidden="true" viewBox="0 0 24 24" class="ico"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5 20 20M10 7v6M7 10h6"/></svg></button>
+      <span id="pdp-photo-count" aria-live="polite"></span>
+     </div>
+     <div id="pdp-thumbs" class="pdp-thumbs" aria-label="Мініатюри фото"></div>
+     <p class="pdp-gallery-hint">Натисніть на фото, щоб збільшити</p>
+    </div>
+    <div class="pdp-purchase">
+     <p id="pdp-meta" class="pdp-meta"></p>
+     <h1 id="pdp-name"></h1>
+     <p class="pdp-subtitle" id="pdp-subtitle"></p>
+     <p class="pdp-description" id="pdp-description"></p>
+     <div id="pdp-price" class="pdp-price"></div>
+     <div class="pdp-offer" id="pdp-offer" hidden><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="4" rx="1"/><path d="M5 13v8h14v-8M12 9v12M12 9C9 9 5 7 5 4c0-2 4-2 7 5 3-7 7-7 7-5 0 3-4 5-7 5Z"/></svg><div><strong>+2 крафтові цукерки у подарунок</strong><p>До великого асорті «Мить».</p></div></div>
+     <section class="pdp-variants" id="pdp-variants" hidden><h2 id="pdp-variant-heading"></h2><div class="pdp-variant-grid" id="pdp-variant-grid"></div></section>
+     <div class="pdp-calculation">
+      <div><label for="pdp-qty">Кількість</label><div class="pdp-stepper"><button type="button" id="pdp-minus" aria-label="Зменшити кількість">−</button><input id="pdp-qty" type="number" min="1" max="99" step="1" value="1" inputmode="numeric" aria-label="Кількість одиниць товару"><button type="button" id="pdp-plus" aria-label="Збільшити кількість">+</button></div></div>
+      <div class="pdp-total-wrap"><span>Разом</span><output id="pdp-total" for="pdp-qty" aria-live="polite"></output></div>
+     </div>
+     <div class="pdp-buy"><button class="btn pdp-cart" type="button" disabled><svg class="ico" aria-hidden="true"><use href="#cart"></use></svg>До кошика</button><button id="pdp-save" class="save pdp-save" type="button" aria-label="До обраного" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#heart"></use></svg></button></div>
+     
+     <div class="quick pdp-quick">Швидке замовлення (демо): <span id="pdp-quick-buttons"></span></div>
+     <p id="pdp-time" class="pdp-note" hidden>Виготовлення під замовлення за 1–2 дні.</p>
+    </div>
+   </section>
+  </div>
+  <section class="pdp-benefits" id="pdp-benefits" aria-label="Переваги набору" hidden><ul class="wrap"><li><img src="images/icon236.png" alt="">Ручна робота</li><li><img src="images/icon562.png" alt="">Свіжість</li><li><img src="images/icon887.png" alt="">Без консервантів</li><li><img src="images/icon1210.png" alt="">Різноманіття смаків</li><li><img src="images/icon1539.png" alt="">Готово до дарування</li></ul></section>
+  <section class="wrap pdp-details" aria-label="Детальна інформація">
+   <div class="pdp-tabs" role="tablist" aria-label="Інформація про товар">
+    <button type="button" role="tab" id="pdp-tab-description" aria-controls="pdp-panel-description" aria-selected="true" tabindex="0">Опис</button>
+    <button type="button" role="tab" id="pdp-tab-specs" aria-controls="pdp-panel-specs" aria-selected="false" tabindex="-1">Характеристики</button>
+    <button type="button" role="tab" id="pdp-tab-composition" aria-controls="pdp-panel-composition" aria-selected="false" tabindex="-1">Склад та алергени</button>
+    <button type="button" role="tab" id="pdp-tab-delivery" aria-controls="pdp-panel-delivery" aria-selected="false" tabindex="-1">Доставка й оплата</button>
+    <button type="button" role="tab" id="pdp-tab-reviews" aria-controls="pdp-panel-reviews" aria-selected="false" tabindex="-1">Відгуки</button>
+    <button type="button" role="tab" id="pdp-tab-faq" aria-controls="pdp-panel-faq" aria-selected="false" tabindex="-1">FAQ</button>
+   </div>
+   <div id="pdp-panel-description" role="tabpanel" aria-labelledby="pdp-tab-description" tabindex="0" class="pdp-panel"></div>
+   <div id="pdp-panel-specs" role="tabpanel" aria-labelledby="pdp-tab-specs" tabindex="0" class="pdp-panel" hidden></div>
+   <div id="pdp-panel-composition" role="tabpanel" aria-labelledby="pdp-tab-composition" tabindex="0" class="pdp-panel" hidden></div>
+   <div id="pdp-panel-delivery" role="tabpanel" aria-labelledby="pdp-tab-delivery" tabindex="0" class="pdp-panel" hidden></div>
+   <div id="pdp-panel-reviews" role="tabpanel" aria-labelledby="pdp-tab-reviews" tabindex="0" class="pdp-panel" hidden></div>
+   <div id="pdp-panel-faq" role="tabpanel" aria-labelledby="pdp-tab-faq" tabindex="0" class="pdp-panel" hidden></div>
+  </section>
+  <section class="wrap pdp-recommendations" id="pdp-cross" hidden><h2>Доповніть свою мить</h2><p>Маленькі деталі, що створюють атмосферу турботи.</p><div class="grid" id="pdp-cross-grid"></div></section>
+  <section class="wrap pdp-recommendations pdp-related" id="pdp-related" hidden><h2>Схожі товари</h2><div class="grid" id="pdp-related-grid"></div></section>
+ </div>
+</main>
+<footer class="site-footer"><div class="wrap footer-grid"><a class="logo" href="index.html"><img src="images/logo_big_220_main.svg" alt="Мить — крафтові цукерки"></a><section><h3>Каталог</h3><a href="catalog.html?category=gifts">Подарункові набори</a><a href="catalog.html?category=candies">Крафтові цукерки (1 шт.)</a><a href="catalog.html?category=extras">Доповнення до подарунка</a></section><section><h3>Інформація</h3><a href="index.html#brand">Про бренд</a><a href="index.html#faq">Доставка та оплата</a><button data-soon="Повернення">Повернення</button><button data-soon="Контакти">Контакти</button></section><section><h3>Зв’язатися з нами</h3><div class="socials"><button class="social viber" data-social="Viber" aria-label="Viber" title="Viber">☎</button><button class="social telegram" data-social="Telegram" aria-label="Telegram" title="Telegram">➤</button><button class="social instagram" data-social="Instagram" aria-label="Instagram" title="Instagram">◎</button><button class="social facebook" data-social="Facebook" aria-label="Facebook" title="Facebook">f</button></div><p>Пн–Нд &nbsp; 9:00–20:00</p><small>Демонстраційні контакти</small></section><small class="footer-note">Навчальний проєкт</small></div></footer>
+</div>
+<dialog aria-labelledby="favtitle"><button aria-label="Закрити" id="close">×</button><h2 id="favtitle">Обране (0)</h2><div class="fav-actions"><button id="clear-favorites">Очистити все</button></div><section id="clear-confirm" hidden><h3>Очистити обране?</h3><p>Усі збережені товари буде видалено зі списку.</p><button id="cancel-clear">Скасувати</button> <button class="btn" id="confirm-clear">Очистити</button></section><div id="list"></div></dialog>
+<button class="back-to-top" type="button" aria-label="Повернутися на початок сторінки" title="На початок сторінки" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span>Вгору</span></button>
+<div id="toast" role="status"></div>
+<dialog id="pdp-zoom" aria-label="Збільшене фото товару">
+ <div class="pdp-zoom-toolbar"><span id="pdp-zoom-count"></span><button id="pdp-zoom-toggle" type="button" aria-label="Збільшити фото до 200%" aria-pressed="false">100%</button><button id="pdp-zoom-close" type="button" aria-label="Закрити збільшене фото">×</button></div>
+ <div class="pdp-zoom-area"><button id="pdp-zoom-prev" class="pdp-arrow pdp-prev" type="button" aria-label="Попереднє фото">‹</button><div id="pdp-zoom-viewport" data-zoomed="false"><button id="pdp-zoom-picture" type="button" aria-pressed="false" aria-label="Збільшити фото до 200%"><img id="pdp-zoom-image" alt="" draggable="false"></button></div><button id="pdp-zoom-next" class="pdp-arrow pdp-next" type="button" aria-label="Наступне фото">›</button></div>
+</dialog>
+</body></html>

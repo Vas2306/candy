@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+
+<html lang="uk"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Кошик — Мить</title><link href="images/favicon.svg" rel="icon"/><link href="style.css" rel="stylesheet"/><script defer="" src="script.js"></script><script defer src="cart-store.js"></script><script defer src="cart.js"></script><link href="cart.css" rel="stylesheet"></head>
+<body id="top" class="cart-page">
+<svg aria-hidden="true" height="0" style="position:absolute" width="0"><defs>
+<symbol id="heart" viewbox="0 0 24 24"><path d="M12 21 3.2 12A5.9 5.9 0 0 1 12 4.4 5.9 5.9 0 0 1 20.8 12Z"></path></symbol>
+<symbol id="bag" viewbox="0 0 24 24"><path d="M4 7h16l2 15H2L4 7ZM9 9V5a3 3 0 0 1 6 0v4"></path></symbol>
+<symbol id="cart" viewbox="0 0 24 24"><path d="M1 3h3l3 13h12l3-10H5"></path><circle cx="9" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></symbol></defs></svg>
+<header><div class="wrap bar"><a class="logo" href="index.html"><img src="images/logo_sm_100.svg" alt="Мить" width="100" height="74"></a><nav id="nav"><a href="index.html">Головна</a><a href="catalog.html">Каталог</a><a href="index.html#brand">Про бренд</a><a href="index.html#faq">Доставка та контакти</a></nav>
+<div class="tools"><button aria-label="Обране" id="saved"><svg aria-hidden="true" class="ico"><use href="#heart"></use></svg><b>0</b></button>
+<button aria-label="Кошик: 0 од." data-cart-link aria-current="page"><svg aria-hidden="true" class="ico"><use href="#bag"></use></svg><b>0</b></button><button aria-controls="nav" aria-expanded="false" aria-label="Меню" id="menu">☰</button></div></div></header>
+<div class="site-scroll">
+<main class="cart-main wrap">
+ <nav class="cart-crumb" aria-label="Хлібні крихти"><a href="index.html">Головна</a><span aria-hidden="true">›</span><span aria-current="page">Кошик</span></nav>
+ <h1>Ваш кошик</h1>
+ <noscript><section class="empty-state"><p>Увімкніть JavaScript для роботи з кошиком.</p><a class="btn" href="catalog.html">Перейти до каталогу</a></section></noscript>
+ <p id="cart-storage-note" class="cart-warning" role="status" hidden>Збереження кошика недоступне у цьому браузері. Зміни можуть бути втрачені після переходу або оновлення сторінки.</p>
+ <section id="cart-empty" class="cart-empty" hidden>
+  <img src="images/favicon.svg" alt="" width="100" height="100">
+  <h2>Ваш кошик поки порожній</h2>
+  <p>Оберіть свою солодку мить — для себе або для тих, хто вам дорогий.</p>
+  <a class="btn" href="catalog.html">Перейти до каталогу</a>
+ </section>
+ <div id="cart-filled" hidden>
+  <p id="cart-count" class="cart-count"></p>
+  <div class="cart-layout">
+   <section class="cart-panel cart-products" aria-label="Товари в кошику">
+    <div class="cart-table-head" aria-hidden="true"><span>Товар</span><span>Ціна за од.</span><span>Кількість</span><span>Сума</span><span></span></div>
+    <div id="cart-items"></div>
+    <div class="cart-gift" id="cart-gift" hidden>
+     <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="18" height="4" rx="1"/><path d="M5 13v8h14v-8M12 9v12M12 9C9 9 5 7 5 4c0-2 4-2 7 5 3-7 7-7 7-5 0 3-4 5-7 5Z"/></svg>
+     <div><strong id="cart-gift-title"></strong><p>До великого асорті «Мить»</p></div><strong>0 грн</strong>
+    </div>
+    <div class="cart-actions"><a href="catalog.html">← Продовжити покупки</a><button type="button" id="cart-clear">Очистити кошик</button></div>
+    <div class="cart-confirm" id="cart-clear-confirm" hidden>
+     <h3>Очистити кошик?</h3><p>Усі товари та акційні подарунки буде видалено.</p>
+     <div><button type="button" id="cart-cancel-clear">Скасувати</button><button type="button" class="btn" id="cart-confirm-clear">Очистити</button></div>
+    </div>
+   </section>
+   <aside class="cart-summary" aria-label="Підсумок замовлення">
+    <h2>Ваше замовлення</h2>
+    <dl>
+     <div><dt>Вартість товарів</dt><dd id="cart-subtotal"></dd></div>
+     <div id="cart-gift-cost" hidden><dt>Акційні цукерки</dt><dd>0 грн</dd></div>
+     <div><dt id="cart-shipping-label">Доставка</dt><dd id="cart-shipping"></dd></div>
+    </dl>
+    <div class="cart-total"><span>Разом</span><output id="cart-total" aria-live="polite"></output></div>
+    <p id="cart-total-note" class="cart-summary-note" hidden>Вартість доставки визначає перевізник. Сума без доставки.</p>
+    <div class="cart-progress-block"><p id="cart-progress-text"></p><progress id="cart-progress" max="1200" value="0" aria-label="До безкоштовної доставки"></progress><div class="cart-progress-label"><span id="cart-progress-current"></span><span>1 200 грн</span></div></div>
+    <button type="button" class="btn gold cart-copy" id="cart-copy"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3"/></svg>Копіювати перелік</button>
+    <p class="cart-summary-note">Демонстраційне замовлення</p>
+    <div id="cart-copy-fallback" hidden><label for="cart-copy-text">Скопіюйте текст вручну:</label><textarea id="cart-copy-text" readonly rows="7"></textarea></div>
+   </aside>
+  </div>
+  <section class="cart-cross" aria-labelledby="cart-cross-title">
+   <h2 id="cart-cross-title">Доповніть свою мить</h2>
+   <p>Маленькі деталі, що створюють атмосферу турботи.</p>
+   <div class="grid" id="cart-cross-grid"></div>
+  </section>
+  <div class="cart-checkout">
+   <section class="cart-panel cart-delivery" aria-labelledby="cart-delivery-title">
+    <h2 id="cart-delivery-title">Доставка</h2>
+    <fieldset><legend>Оберіть службу доставки</legend>
+     <label><input type="radio" name="cart-delivery" value="nova"><span>Нова пошта</span><span class="delivery-rate" data-rate="nova">За тарифами</span></label>
+     <label><input type="radio" name="cart-delivery" value="ukr"><span>Укрпошта</span><span class="delivery-rate" data-rate="ukr">За тарифами</span></label>
+     <label><input type="radio" name="cart-delivery" value="rozetka" checked><span>ROZETKA</span><span class="delivery-rate" data-rate="rozetka">49 грн</span></label>
+    </fieldset>
+   </section>
+   <section class="cart-panel cart-form-panel" aria-labelledby="cart-form-title">
+    <h2 id="cart-form-title">Демонстраційне оформлення</h2>
+    <p>Це демонстраційна форма. Не вводьте реальні персональні дані.</p>
+    <form id="cart-demo-form" autocomplete="off">
+     <div class="cart-fields">
+      <label>Ім’я<input name="demo-name" required maxlength="60" placeholder="Тестове ім’я" autocomplete="off"></label>
+      <label>Телефон<input name="demo-phone" type="tel" required pattern="[+0-9 \(\)\-]{7,20}" title="7–20 символів: цифри, пробіли, +, дужки, дефіс" placeholder="000 000 00 00" autocomplete="off"></label>
+      <label>Населений пункт<input name="demo-city" required maxlength="80" placeholder="Тестове місто" autocomplete="off"></label>
+      <label>Відділення<input name="demo-branch" required maxlength="80" placeholder="Відділення № 1" autocomplete="off"></label>
+     </div>
+     <button class="btn" type="submit">Оформити демозамовлення</button>
+    </form>
+    <div class="cart-success" id="cart-success" role="status" tabindex="-1" hidden>Демонстраційне оформлення завершено. Замовлення не надіслано, оплату не здійснено.</div>
+   </section>
+  </div>
+ </div>
+</main>
+<footer class="site-footer"><div class="wrap footer-grid"><a class="logo" href="index.html"><img src="images/logo_big_220_main.svg" alt="Мить — крафтові цукерки"></a><section><h3>Каталог</h3><a href="catalog.html?category=gifts">Подарункові набори</a><a href="catalog.html?category=candies">Крафтові цукерки (1 шт.)</a><a href="catalog.html?category=extras">Доповнення до подарунка</a></section><section><h3>Інформація</h3><a href="index.html#brand">Про бренд</a><a href="index.html#faq">Доставка та оплата</a><button data-soon="Повернення">Повернення</button><button data-soon="Контакти">Контакти</button></section><section><h3>Зв’язатися з нами</h3><div class="socials"><button class="social viber" data-social="Viber" aria-label="Viber" title="Viber">☎</button><button class="social telegram" data-social="Telegram" aria-label="Telegram" title="Telegram">➤</button><button class="social instagram" data-social="Instagram" aria-label="Instagram" title="Instagram">◎</button><button class="social facebook" data-social="Facebook" aria-label="Facebook" title="Facebook">f</button></div><p>Пн–Нд &nbsp; 9:00–20:00</p><small>Демонстраційні контакти</small></section><small class="footer-note">Навчальний проєкт</small></div></footer>
+</div>
+<dialog aria-labelledby="favtitle"><button aria-label="Закрити" id="close">×</button><h2 id="favtitle">Обране (0)</h2><div class="fav-actions"><button id="clear-favorites">Очистити все</button></div><section id="clear-confirm" hidden><h3>Очистити обране?</h3><p>Усі збережені товари буде видалено зі списку.</p><button id="cancel-clear">Скасувати</button> <button class="btn" id="confirm-clear">Очистити</button></section><div id="list"></div></dialog>
+<button class="back-to-top" type="button" aria-label="Повернутися на початок сторінки" title="На початок сторінки" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span>Вгору</span></button>
+<div id="toast" role="status"></div>
+</body></html>

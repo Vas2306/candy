@@ -284,3 +284,80 @@ const pdpQuickHTML="<button type=\"button\" data-demo aria-label=\"Швидке 
  paint();
  $('#pdp-content').hidden=false;
 })();
+
+// v10: pointer-controlled magnification in the original main photo only.
+// Never changes gallery dimensions, photo URLs, clicks, keyboard navigation or touch gestures.
+(() => {
+ const button=document.getElementById('pdp-image-button');
+ const image=document.getElementById('pdp-image');
+ const content=document.getElementById('pdp-content');
+ const dialog=document.getElementById('pdp-zoom');
+ if(!document.body.classList.contains('product-page')||!button||!image||!content||content.hidden||!dialog)return;
+ const SCALE=2.5;
+ const hoverMedia=matchMedia('(any-hover: hover) and (any-pointer: fine)');
+ const clamp=(v,min,max)=>Math.min(max,Math.max(min,v));
+ let pointer=null,frame=0;
+ function deactivate(forget=true){
+  if(forget)pointer=null;
+  if(frame){cancelAnimationFrame(frame);frame=0}
+  button.classList.remove('pdp-hover-zoom');
+ }
+ // The original photo is object-fit:contain (some boxes are 5:4, others square).
+ // Find the actual fitted photo and clamp the translated, scaled pixels so no
+ // empty margins are exposed when that axis can fill the original viewport.
+ function offset(point,extent,fitted,origin){
+  const source=clamp(point,origin,origin+fitted);
+  const desired=point-SCALE*source;
+  const min=extent-SCALE*(origin+fitted);
+  const max=-SCALE*origin;
+  return min<=max?clamp(desired,min,max):(min+max)/2;
+ }
+ function render(){
+  frame=0;
+  if(!pointer||!hoverMedia.matches||dialog.open){deactivate();return}
+  const rect=button.getBoundingClientRect();
+  if(!rect.width||!rect.height||pointer.x<rect.left||pointer.x>rect.right||pointer.y<rect.top||pointer.y>rect.bottom){
+   deactivate();return
+  }
+  const hit=document.elementFromPoint(pointer.x,pointer.y);
+  if(!hit||!button.contains(hit)){deactivate();return}
+  if(!image.complete||!image.naturalWidth||!image.naturalHeight){deactivate(false);return}
+  const fit=Math.min(rect.width/image.naturalWidth,rect.height/image.naturalHeight);
+  const width=image.naturalWidth*fit,height=image.naturalHeight*fit;
+  const x=offset(pointer.x-rect.left,rect.width,width,(rect.width-width)/2);
+  const y=offset(pointer.y-rect.top,rect.height,height,(rect.height-height)/2);
+  button.style.setProperty('--pdp-hover-x',x.toFixed(3)+'px');
+  button.style.setProperty('--pdp-hover-y',y.toFixed(3)+'px');
+  button.classList.add('pdp-hover-zoom');
+ }
+ function schedule(){if(pointer&&!frame)frame=requestAnimationFrame(render)}
+ function track(event){
+  // Hybrid devices may have a mouse attached; touch and pen input still use
+  // the existing gallery behavior, without touch-action or pointer capture changes.
+  if(event.pointerType!=='mouse'||!hoverMedia.matches||dialog.open){deactivate();return}
+  pointer={x:event.clientX,y:event.clientY};schedule();
+ }
+ button.addEventListener('pointerenter',track,{passive:true});
+ button.addEventListener('pointermove',track,{passive:true});
+ button.addEventListener('pointerleave',()=>deactivate(),{passive:true});
+ button.addEventListener('pointercancel',()=>deactivate(),{passive:true});
+ button.addEventListener('pointerdown',event=>{if(event.pointerType!=='mouse')deactivate()},{passive:true});
+ // Leave the original click-to-open zoom dialog entirely in charge of clicks.
+ button.addEventListener('click',()=>deactivate());
+ image.addEventListener('load',()=>{deactivate(false);schedule()});
+ image.addEventListener('error',()=>deactivate(false));
+ // The gallery reuses this image element when a different photo is selected.
+ // Follow src/srcset (including cached loads) without touching the gallery logic.
+ const photoChanges=new MutationObserver(()=>{deactivate(false);schedule()});
+ photoChanges.observe(image,{attributes:true,attributeFilter:['src','srcset','sizes']});
+ const dialogChanges=new MutationObserver(()=>{if(dialog.open)deactivate()});
+ dialogChanges.observe(dialog,{attributes:true,attributeFilter:['open']});
+ const onMediaChange=()=>{if(!hoverMedia.matches)deactivate()};
+ if(hoverMedia.addEventListener)hoverMedia.addEventListener('change',onMediaChange);
+ else hoverMedia.addListener(onMediaChange);
+ window.addEventListener('resize',schedule,{passive:true});
+ window.addEventListener('scroll',schedule,{passive:true,capture:true});
+ window.addEventListener('blur',()=>deactivate());
+ window.addEventListener('pageshow',()=>deactivate());
+ window.addEventListener('pagehide',()=>deactivate());
+})();

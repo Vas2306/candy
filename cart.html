@@ -72,14 +72,19 @@
     <p>Це демонстраційна форма. Не вводьте реальні персональні дані.</p>
     <form id="cart-demo-form" autocomplete="off">
      <div class="cart-fields">
-      <label>Ім’я<input name="demo-name" required maxlength="60" placeholder="Тестове ім’я" autocomplete="off"></label>
-      <label>Телефон<input name="demo-phone" type="tel" required pattern="[+0-9 \(\)\-]{7,20}" title="7–20 символів: цифри, пробіли, +, дужки, дефіс" placeholder="000 000 00 00" autocomplete="off"></label>
-      <label>Населений пункт<input name="demo-city" required maxlength="80" placeholder="Тестове місто" autocomplete="off"></label>
-      <label>Відділення<input name="demo-branch" required maxlength="80" placeholder="Відділення № 1" autocomplete="off"></label>
+      <label>Ім’я<input id="demo-name" required maxlength="60" placeholder="Тестове ім’я" autocomplete="off"></label>
+      <label>Телефон<input id="demo-phone" type="tel" required pattern="[+0-9 \(\)\-]{7,20}" title="7–20 символів: цифри, пробіли, +, дужки, дефіс" placeholder="000 000 00 00" autocomplete="off"></label>
+      <label>Населений пункт<input id="demo-city" required maxlength="80" placeholder="Тестове місто" autocomplete="off"></label>
+      <label>Відділення<input id="demo-branch" required maxlength="80" placeholder="Відділення № 1" autocomplete="off"></label>
      </div>
-     <button class="btn" type="submit">Оформити демозамовлення</button>
+     <fieldset class="cart-payment">
+      <legend>Спосіб оплати (демо)</legend>
+      <label><input type="radio" name="cart-payment" value="cod" checked required><span>Післяплата</span></label>
+      <label><input type="radio" name="cart-payment" value="card" required><span>Карткою</span></label>
+     </fieldset>
+     <button class="btn" id="cart-submit" type="submit">Оформити демозамовлення</button>
     </form>
-    <div class="cart-success" id="cart-success" role="status" tabindex="-1" hidden>Демонстраційне оформлення завершено. Замовлення не надіслано, оплату не здійснено.</div>
+    <div class="cart-success" id="cart-success" role="alert" tabindex="-1" hidden></div>
    </section>
   </div>
  </div>

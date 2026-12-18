@@ -3,12 +3,7 @@
  const C=window.MityCart, byId=id=>document.getElementById(id);
  const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
  const E=Object.fromEntries(['items','empty','filled','count','storage-note','gift','gift-title','gift-cost','subtotal','shipping-label','shipping','total','total-note','progress','progress-text','progress-current','clear','clear-confirm','cancel-clear','confirm-clear','copy','copy-fallback','copy-text','cross-grid','demo-form','success'].map(k=>[k,byId('cart-'+k)]));
- const deliveryNames={nova:'Нова пошта',ukr:'Укрпошта',rozetka:'ROZETKA'};
- const shipping=()=>{
-  const selected=document.querySelector('input[name="cart-delivery"]:checked')?.value||'rozetka';
-  const subtotal=C.subtotal(),free=subtotal>=1200;
-  return {name:deliveryNames[selected],rate:free?0:selected==='rozetka'?49:null,subtotal,free};
- };
+ const shipping=()=>window.MityOrder.quote(document.querySelector('input[name="cart-delivery"]:checked')?.value||'rozetka');
  const totalText=s=>s.rate===null?C.money(s.subtotal)+' + доставка':C.money(s.subtotal+s.rate);
  const icon=markup=>{const node=document.createElementNS('http://www.w3.org/2000/svg','svg');node.setAttribute('class','ico');node.setAttribute('viewBox','0 0 24 24');node.setAttribute('aria-hidden','true');node.innerHTML=markup;return node};
  const rows=new Map();
@@ -50,7 +45,7 @@
   const gifts=C.gifts();
   E.gift.hidden=!gifts;E['gift-cost'].hidden=!gifts;E['gift-title'].textContent=gifts===2?'+2 крафтові цукерки у подарунок':'+ Крафтові цукерки у подарунок ('+gifts+' шт.)';
   syncTotals();
-  E.success.hidden=true;E['copy-fallback'].hidden=true;
+  if(!locked)E.success.hidden=true;E['copy-fallback'].hidden=true;
   if(empty){closeConfirmation();E['demo-form'].reset()}
  }
  function syncTotals(){
@@ -65,7 +60,7 @@
   E['progress-text'].textContent=s.free?'Безкоштовна доставка доступна':'До безкоштовної доставки залишилося '+C.money(1200-s.subtotal);
   all('[data-rate]').forEach(el=>{el.textContent=s.free?'Безкоштовно':el.dataset.rate==='rozetka'?'49 грн':'За тарифами'});
  }
- for(const radio of all('input[name="cart-delivery"]'))radio.addEventListener('change',()=>{syncTotals();E.success.hidden=true;E['copy-fallback'].hidden=true});
+ for(const radio of all('input[name="cart-delivery"]'))radio.addEventListener('change',()=>{syncTotals();if(!locked)E.success.hidden=true;E['copy-fallback'].hidden=true});
  E.clear.setAttribute('aria-controls','cart-clear-confirm');E.clear.setAttribute('aria-expanded','false');
  E.clear.addEventListener('click',()=>{E['clear-confirm'].hidden=false;E.clear.setAttribute('aria-expanded','true');E['cancel-clear'].focus()});
  E['cancel-clear'].addEventListener('click',()=>{closeConfirmation();E.clear.focus()});
@@ -95,16 +90,47 @@
   add.type='button';add.dataset.cartAdd=id;add.setAttribute('aria-label','До кошика — '+p.name);
   a.append(link,info);E['cross-grid'].append(a);
  }
- const form=E['demo-form'];
+ const form=E['demo-form'],submit=byId('cart-submit');
+ let submitting=false,locked=false;
+ function checkoutError(message){
+  E.success.textContent=message;E.success.hidden=false;E.success.focus({preventScroll:true});
+ }
  form.addEventListener('submit',e=>{
-  e.preventDefault();if(!C.count())return;
-  // Validate only locally; form data is neither persisted, transmitted nor copied.
-  for(const field of form.querySelectorAll('input[required]')){
+  e.preventDefault();
+  if(submitting||locked)return;
+  if(!C.count()){notify('Ваш кошик порожній. Додайте товар перед оформленням.');return}
+  // Native required/pattern validation plus explicit whitespace/phone checks.
+  // The contacts are demo fields only: they are never serialized or saved.
+  if(!form.reportValidity())return;
+  for(const field of form.querySelectorAll('input[required]:not([type="radio"])')){
    if(!field.value.trim()||(field.type==='tel'&&field.value.replace(/\D/g,'').length<7)){field.setCustomValidity('Заповніть поле коректними демонстраційними даними.');field.reportValidity();return}
   }
-  form.reset();E.success.hidden=false;E.success.focus({preventScroll:true});
+  const method=document.querySelector('input[name="cart-delivery"]:checked')?.value;
+  const payment=form.querySelector('input[name="cart-payment"]:checked')?.value;
+  submitting=true;submit.disabled=true;E.success.hidden=true;
+  try{
+   const result=window.MityOrder.checkout(method,payment);
+   if(result.ok){
+    form.reset();
+    location.href='success.html';
+    return;
+   }
+   if(result.reason==='empty')notify('Ваш кошик порожній. Додайте товар перед оформленням.');
+   else if(result.reason==='changed')checkoutError('Кошик змінився в іншій вкладці. Перевірте його склад і спробуйте ще раз.');
+   else if(result.reason==='options')checkoutError('Оберіть спосіб доставки та оплати.');
+   else if(result.reason==='rollback'){
+    locked=true;
+    checkoutError('Не вдалося завершити збереження. Кошик не очищено. Не повторюйте оформлення, доки не перевірите останнє локальне замовлення та доступ до сховища браузера.');
+   }else checkoutError('Не вдалося зберегти демозамовлення у браузері. Кошик не очищено. Дозвольте локальне збереження та спробуйте ще раз.');
+  }finally{
+   // On successful checkout the cart is empty; the form stays disabled on this
+   // page until navigation or until a later cart update brings it back.
+   submitting=false;submit.disabled=locked||!C.count();
+  }
  });
- form.addEventListener('input',e=>{e.target.setCustomValidity?.('');E.success.hidden=true});
+ form.addEventListener('input',e=>{e.target.setCustomValidity?.('');if(!locked)E.success.hidden=true});
+ document.addEventListener('mity:cart-change',()=>{if(!submitting&&!locked)submit.disabled=!C.count()});
  document.addEventListener('mity:cart-change',sync);
  sync();
+ submit.disabled=!C.count();
 })();
